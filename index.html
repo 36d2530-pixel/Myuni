@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myuni Universe | 이서윤</title>
+<style>
+/* =========================
+   MYUNI ULTRA PORTFOLIO: SUPREME RESTORED FINAL V3
+   ========================= */
+:root{
+--bg1:#fff4fa;
+--bg2:#ffd7eb;
+--bg3:#ffc2df;
+--accent:#ff5fa9;
+--accent2:#ff93c5;
+--white:#ffffff;
+--text:#333;
+--glass:rgba(255,255,255,.2);
+--shadow:0 15px 40px rgba(255,95,169,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family: 'Segoe UI', Arial, sans-serif;
+background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+color:var(--text);
+overflow-x:hidden;
+}
+
+/* 핑크빔 글로시 탑 바 */
+.pink-laser-beam {
+    position: fixed; top: 0; left: 0; width: 100%; height: 6px;
+    background: linear-gradient(90deg, #ff007f, #ff7bbb, #ff007f, #ffffff, #ff007f);
+    background-size: 200% 100%; z-index: 2000;
+    box-shadow: 0 0 15px #ff5fa9;
+    animation: laserMove 3s linear infinite;
+}
+@keyframes laserMove { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+/* Background Orbs */
+.bg{position:fixed;inset:0;z-index:-5}
+.orb{
+position:absolute;border-radius:50%;
+filter:blur(80px); animation:float 10s ease-in-out infinite;
+}
+.orb:nth-child(1){width:300px;height:300px;left:5%;top:5%;background:#ff9acb}
+.orb:nth-child(2){width:350px;height:350px;right:5%;top:20%;background:#ffd3ea}
+.orb:nth-child(3){width:250px;height:250px;left:35%;bottom:10%;background:#ffc1e0}
+@keyframes float { 50% { transform:translateY(-40px) } }
+#particles { position:fixed; inset:0; z-index:-4; }
+
+/* Nav */
+nav{
+position:fixed;top:15px;left:50%; transform:translateX(-50%);
+width:min(1100px,92%); padding:15px 25px;
+backdrop-filter:blur(18px); background:rgba(255,255,255,.2);
+border-radius:999px; display:flex; justify-content:space-between;
+align-items:center; z-index:1000; box-shadow:var(--shadow);
+}
+nav a{text-decoration:none;color:#444;margin:0 10px;font-weight:600}
+
+/* Glass Components */
+.glass{
+background:var(--glass); backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.4);
+box-shadow:var(--shadow); border-radius:30px;
+}
+
+/* Hero Section */
+.hero{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:120px 5% 40px 5%; }
+.hero-card{ max-width:1000px; width:100%; padding:60px 40px; text-align:center; margin-bottom: 20px;}
+.badge{
+display:inline-block; padding:8px 18px; border-radius:999px;
+background:#fff; color:var(--accent); font-weight:700; margin-bottom:20px;
+}
+h1{ font-size:4.5rem; background:linear-gradient(90deg,#ff4fa3,#ff8bc4); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 10px; font-weight: bold; }
+.typing{ height:40px; font-size:1.6rem; margin-bottom: 15px; font-weight:600; color: var(--accent); }
+
+/* Profile Detail Box (Kitty 글씨 삭제됨) */
+.profile-detail-card {
+    max-width: 1000px; width:100%; padding: 25px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; gap: 30px;
+}
+.kitty-icon { width: 45px; height: auto; vertical-align: middle; }
+.profile-info-text { font-size: 1.2rem; font-weight: 600; color: #444; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.info-item { background: rgba(255,255,255,0.5); padding: 8px 15px; border-radius: 15px; display: inline-flex; align-items: center; gap: 10px; }
+
+/* Fortune Section */
+.fortune-section { width:100%; max-width:1000px; margin-bottom: 40px; padding: 20px; text-align: center; }
+.fortune-container { display: flex; align-items: center; gap: 15px; justify-content: center; }
+.fortune-box { 
+    background: #fff; flex: 1; height: 50px; border-radius: 15px; 
+    display: flex; align-items: center; padding: 0 20px; font-weight: bold; color: var(--accent); 
+    border: 2px solid #ffb6d9; box-shadow: 0 4px 15px rgba(255,95,169,0.1); overflow: hidden;
+}
+.fortune-btn { 
+    width: 50px; height: 50px; background: var(--accent); border: none; border-radius: 15px; 
+    color: white; font-size: 1.2rem; cursor: pointer; transition: 0.3s;
+}
+.fortune-btn:hover { transform: rotate(15deg) scale(1.1); background: #ff007f; }
+
+/* Stats Interaction - 재클릭시 취소 기능 유지 */
+.stats-container { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top: 30px; margin-bottom: 70px; }
+.stat-box {
+    padding:25px 20px; background:rgba(255,255,255,0.45); border-radius:20px; text-align: center;
+    cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+}
+.stat-box.clicked { 
+    transform: scale(1.15) translateY(-5px);
+    background: #fff;
+    box-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 15px var(--accent2);
+}
+.stat-box h3 { font-size: 2.2rem; color: var(--accent); margin-bottom: 5px; font-weight: bold; }
+.stat-box p { font-size: 1rem; font-weight: bold; color: #555; }
+
+/* To Do List & Memo Pad */
+.memo-pad { max-width: 650px; width: 100%; padding: 35px; background: rgba(255, 255, 255, 0.45); border-radius: 25px; border-left: 8px solid var(--accent); box-shadow: 0 10px 30px rgba(255,95,169,0.15); margin: 0 auto; }
+.todo-neon-title { font-size: 2.2rem; font-weight: bold; color: #fff; text-align: center; margin-bottom: 25px; text-shadow: 0 0 10px #ff5fa9, 0 0 20px #ff5fa9; }
+.int-item { display: flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.6); padding: 14px 20px; border-radius: 15px; cursor: pointer; transition: 0.3s; border-bottom: 2px dashed rgba(255, 95, 169, 0.2); margin-bottom: 15px; }
+
+/* Visual Novel Dialogue */
+.dialogue-box { display: none; margin-top: 15px; padding: 20px; background: #fff; border-radius: 18px; border: 2px solid var(--accent); box-shadow: 0 5px 15px rgba(255,95,169,0.2); position: relative; }
+.dialogue-text { font-size: 1.1rem; font-weight: 600; color: #444; line-height: 1.5; min-height: 50px; }
+.talk-more-btn { position: absolute; right: 15px; bottom: 15px; padding: 5px 12px; background: #eee; border: none; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-weight: bold; }
+
+/* Heart Checkbox */
+.heart-check {
+    appearance: none; width: 28px; height: 28px; background-color: #ffffff; border: 2px solid #ffb6d9; cursor: pointer; position: relative;
+    clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+}
+.heart-check:checked { background: linear-gradient(135deg, #ffc2df 10%, #ff5fa9 100%); border: none; animation: bbok 0.4s ease-out; }
+@keyframes bbok { 0% { transform: scale(0.7); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+/* Skills Section - 실시간 차오르는 게이지 */
+.skills-container { margin-bottom: 226px; } /* 다음 섹션과 6cm 간격 */
+.skill-item { margin-bottom: 20px; font-size: 1.3rem; font-weight: bold; }
+.bar { height: 12px; background: #fff; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.fill { height: 100%; background: linear-gradient(90deg, #ff5fa9, #ffb6d9); width: 0%; transition: width 1.8s cubic-bezier(0.1, 0.5, 0.1, 1); }
+
+/* Dream Roadmap - 2/3 너비, 글로우 효과 */
+.dream-list { display: flex; flex-direction: column; gap: 20px; width: 66.6%; margin: 0 auto; }
+.dream-card { 
+    font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; padding: 25px; 
+    border-left: 8px solid var(--accent); background: #fff; border-radius: 20px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 8px var(--accent2);
+}
+
+/* Quote Section - 실시간 타이핑 */
+.quote-box {
+    font-size: 3rem; font-weight: bold; text-align: center; padding: 60px;
+    color: #fff; text-shadow: 0 0 10px #ff5fa9, 0 0 20px #ff5fa9;
+    min-height: 180px;
+}
+
+/* Common */
+.title{ font-size:3rem; text-align:center; margin-bottom:40px; color:var(--accent); font-weight: bold; }
+.reveal { opacity: 0; transform: translateY(30px); transition: 1s; }
+.reveal.show { opacity: 1; transform: none; }
+
+footer{ padding:60px; text-align:center; font-weight:600; color:#666; }
+
+/* Hand Emoji Animation */
+@keyframes waving { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-20deg); } 75% { transform: rotate(20deg); } }
+.wave-act { display: inline-block; animation: waving 0.6s infinite; transform-origin: bottom right; }
+</style>
+</head>
+<body>
+
+<div class="pink-laser-beam"></div>
+
+<div class="bg">
+    <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+</div>
+
+<canvas id="particles"></canvas>
+
+<nav class="glass">
+    <b>🎀 MYUNI</b>
+    <div>
+        <a href="#about">About</a>
+        <a href="#todo">To-Do</a>
+        <a href="#skills">Skills</a>
+        <a href="#dream">Dream</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="glass hero-card reveal">
+        <div class="badge">MYUNI UNIVERSE SUPREME</div>
+        <h1>이서윤</h1>
+        <div class="typing" id="typing"></div>
+        <p>서울대학교 정치외교학과 28학번을 향해 💓</p>
+    </div>
+
+    <div class="glass profile-detail-card reveal">
+        <div class="profile-info-text">
+            <img src="https://i.pinimg.com/originals/f3/77/9c/f3779cd2f0a1d48c89c6239f6048d655.png" alt="Kitty" class="kitty-icon">
+            <span class="info-item">MBTI : <b>ENFP</b></span>
+            <span class="info-item">좋아하는 색 : <b>연핑크색 🎀</b></span>
+            <span class="info-item">키워드 : <b>#긍정 #활발 #희망</b></span>
+        </div>
+    </div>
+
+    <div class="fortune-section reveal">
+        <div class="fortune-container">
+            <span style="font-size: 1.5rem;">🍀</span>
+            <div class="fortune-box" id="fortune-display">오늘 너의 운세는 어떨까? 돋보기를 눌러봐!</div>
+            <button class="fortune-btn" onclick="getFortune()">🔍</button>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="reveal">
+    <h2 class="title">About Me</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto;">
+        <div class="glass" style="padding: 25px;"><h3>한 줄 소개</h3><p>뮤니가 장르다</p></div>
+        <div class="glass" style="padding: 25px;"><h3>취미</h3><p>플루트, 인스타, 친구들과 놀기</p></div>
+        <div class="glass" style="padding: 25px;"><h3>분위기</h3><p>밝고 긍정적, 사교적</p></div>
+    </div>
+
+    <div class="stats-container" style="max-width: 1000px; margin-left: auto; margin-right: auto;">
+        <div class="stat-box" onclick="toggleStat(this)"><h3>100%</h3><p>열정</p></div>
+        <div class="stat-box" onclick="toggleStat(this)"><h3>100%</h3><p>친화력</p></div>
+        <div class="stat-box" onclick="toggleStat(this)"><h3>100%</h3><p>몰입력</p></div>
+        <div class="stat-box" onclick="toggleStat(this)"><h3>100%</h3><p>꿈</p></div>
+    </div>
+</section>
+
+<section id="todo" class="reveal" style="margin-top: 50px;">
+    <div class="memo-pad glass">
+        <div class="todo-neon-title">TO DO LIST w. 뮤니</div>
+        <div class="todo-list-wrapper">
+            <label class="int-item" onclick="triggerInteraction(this, 'friend')">
+                <input type="checkbox" class="heart-check">
+                <span style="font-weight: bold;">뮤니와 친해지기</span>
+            </label>
+            <label class="int-item" onclick="triggerInteraction(this, 'luck')">
+                <input type="checkbox" class="heart-check">
+                <span style="font-weight: bold;">뮤니에게 행운을 보내기</span>
+            </label>
+            <label class="int-item" onclick="triggerInteraction(this, 'heart')">
+                <input type="checkbox" class="heart-check">
+                <span style="font-weight: bold;">뮤니에게 하트 보내기</span>
+            </label>
+            
+            <div style="width: 100%;">
+                <label class="int-item" onclick="triggerDialogue(this)">
+                    <input type="checkbox" class="heart-check" id="talk-checkbox">
+                    <span style="font-weight: bold;">뮤니랑 대화하기</span>
+                </label>
+                <div class="dialogue-box" id="dialogue-container">
+                    <div class="dialogue-text" id="dialogue-msg"></div>
+                    <button class="talk-more-btn" onclick="nextTalk(event)">더 대화하기 💬</button>
+                </div>
+            </div>
+
+            <label class="int-item" onclick="toggleWave(this)">
+                <input type="checkbox" class="heart-check">
+                <span style="font-weight: bold;">뮤니에게 인사하기 <span class="wave-target" id="hand-emoji">👋</span></span>
+            </label>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="reveal" style="max-width: 1000px; margin: 60px auto 0 auto;">
+    <h2 class="title">My Skills</h2>
+    <div class="glass skills-container" style="padding: 40px;">
+        <div class="skill-item">발표력 <div class="bar"><div class="fill" data-pct="97%"></div></div></div>
+        <div class="skill-item">친화력 <div class="bar"><div class="fill" data-pct="99%"></div></div></div>
+        <div class="skill-item">계획 수립 <div class="bar"><div class="fill" data-pct="94%"></div></div></div>
+        <div class="skill-item">집중력 <div class="bar"><div class="fill" data-pct="95%"></div></div></div>
+    </div>
+</section>
+
+<section id="dream" class="reveal">
+    <h2 class="title">Dream Roadmap</h2>
+    <div class="dream-list">
+        <div class="glass dream-card">🏛️ 서울대학교 정치외교학과 합격</div>
+        <div class="glass dream-card">🌍 친구와 독일 & 유럽 여행 탐방</div>
+        <div class="glass dream-card">💼 멋진 대한민국 외교관 되기</div>
+        <div class="glass dream-card">✈️ 내 힘으로 비즈니스석 타기 및 명품 구매</div>
+    </div>
+</section>
+
+<section class="reveal" id="quote-section">
+    <div class="quote-box" id="typing-quote"></div>
+</section>
+
+<footer>Made with Myuni Imagination 💖</footer>
+
+<script>
+/* 1. Typing Animation (Hero) */
+const texts = ["Pink Mood Creator 🎀", "Future Diplomat 🌍", "SNU Political Science 28 🏛️", "뮤니가 장르다 ✨"];
+let i = 0, j = 0, del = false;
+const typingEl = document.getElementById('typing');
+function doTyping() {
+    let currentText = texts[i];
+    let textArray = [...currentText];
+    typingEl.textContent = textArray.slice(0, j).join('');
+    if (!del) { j++; if (j > textArray.length) del = true; }
+    else { j--; if (j === 0) { del = false; i = (i + 1) % texts.length; } }
+    setTimeout(doTyping, del ? 50 : 120);
+}
+doTyping();
+
+/* 2. Stats Pop Toggle */
+function toggleStat(el) { el.classList.toggle('clicked'); }
+
+/* 3. Fortune Banmal System */
+const fortunes = [
+    "너의 오늘은 운수 대통! 공부가 머리에 쏙쏙 박힐 거야.",
+    "너에게 뜻밖의 기쁜 소식이 찾아올 거야~ 🍀",
+    "오늘은 핑크색 소품을 챙겨봐. 너의 매력이 200% 발산될 거야!",
+    "열정 100%! 오늘의 집중력은 우주 최강이야. 한 걸음 더!",
+    "친구들과의 대화 속에서 즐거움과 에너지를 얻을 거야.",
+    "고민하던 문제가 마법처럼 깔끔하게 해결될 거야. 넌 할 수 있어!",
+    "오늘은 정말 맛있는 걸 먹고 제대로 힐링하기 딱 좋은 날이야. 💓"
+];
+function getFortune() {
+    const display = document.getElementById('fortune-display');
+    display.textContent = fortunes[Math.floor(Math.random() * fortunes.length)];
+}
+
+/* 4. Intersection Observer (실시간 게이지 & 인용구 타이핑) */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { 
+        if (e.isIntersecting) {
+            e.target.classList.add('show');
+            if (e.target.id === 'skills') {
+                e.target.querySelectorAll('.fill').forEach(f => {
+                    f.style.width = f.getAttribute('data-pct');
+                });
+            }
+            if (e.target.id === 'quote-section') { startQuoteTyping(); }
+        } 
+    });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(x => observer.observe(x));
+
+/* 5. "뮤니가 장르다." 실시간 타이핑 */
+let quoteStarted = false;
+function startQuoteTyping() {
+    if (quoteStarted) return;
+    quoteStarted = true;
+    const qEl = document.getElementById('typing-quote');
+    const quoteText = "“뮤니가 장르다.”";
+    let qArr = [...quoteText];
+    let idx = 0; qEl.textContent = "";
+    function type() {
+        if (idx < qArr.length) {
+            qEl.textContent += qArr[idx++];
+            setTimeout(type, 180);
+        }
+    }
+    type();
+}
+
+/* 6. Interaction Dialogue */
+const dailyTalks = [
+    "안녕! 반가워~ 나한테 말을 걸어줘서 고마워!",
+    "오늘 기분은 어때?? 너의 하루는 오늘도 빛날 거야! ✨",
+    "오늘 하루도 힘내! 내가 항상 옆에서 너를 응원할게~ 💓",
+    "너에게 행운을 가득 줄게! 🍀 얍!",
+    "너의 꿈은 아주 소중해, 오늘도 멋진 하루 보내기 약속!",
+    "뮤니와 함께라면 무엇이든 다 할 수 있어! 🎀"
+];
+let talkIdx = 0; let typeTimer = null;
+function typeDialogue(targetText) {
+    const txtEl = document.getElementById('dialogue-msg');
+    txtEl.textContent = ""; if (typeTimer) clearInterval(typeTimer);
+    let chars = [...targetText]; let charIndex = 0;
+    typeTimer = setInterval(() => {
+        txtEl.textContent += chars[charIndex++];
+        if (charIndex >= chars.length) clearInterval(typeTimer);
+    }, 60);
+}
+function triggerDialogue(el) {
+    const isChecked = document.getElementById('talk-checkbox').checked;
+    const box = document.getElementById('dialogue-container');
+    if (isChecked) { box.style.display = 'block'; talkIdx = 0; typeDialogue(dailyTalks[0]); }
+    else { box.style.display = 'none'; }
+}
+function nextTalk(e) {
+    e.preventDefault(); e.stopPropagation();
+    talkIdx = (talkIdx + 1) % dailyTalks.length;
+    typeDialogue(dailyTalks[talkIdx]);
+}
+
+/* 7. Particles & Wave */
+const canvas = document.getElementById("particles"); const ctx = canvas.getContext("2d");
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resize(); addEventListener("resize", resize);
+let pArr = []; for (let k = 0; k < 60; k++) { pArr.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2 + 1, v: Math.random() * 0.5 + 0.2 }); }
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pArr.forEach(p => {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.fill();
+        p.y -= p.v; if (p.y < 0) p.y = canvas.height;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+function triggerInteraction(el, type) { if (!el.querySelector('input').checked) return; }
+function toggleWave(el) { document.getElementById('hand-emoji').className = el.querySelector('input').checked ? 'wave-act' : ''; }
+</script>
+</body>
+</html>
